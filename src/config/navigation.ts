@@ -67,7 +67,7 @@ export const navByRole: Record<Role, navItem[]> = {
     { label: "Doctors", href: "/doctors", icon: Stethoscope },
     { label: "Departments", href: "/department", icon: Building2 },
     { label: "Specialisation", href: "/specialisation", icon: GraduationCap },
-    { label: "Appointments", href: "/appointmets", icon: CalendarDays },
+    { label: "Appointments", href: "/appointments", icon: CalendarDays },
     { label: "Audit logs", href: "audit-logs", icon: ScrollText },
     notifications,
     profile,

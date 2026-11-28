@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
 import { useAuth } from "@/providers/AuthProvider";
@@ -74,12 +75,24 @@ export default function AppointmentsPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-gray-900">
-          {titles[user.role]}
-        </h1>
-        {pagination && pagination.total > 0 && (
-          <p className="text-gray-600 text-sm mt-1">{pagination.total} total</p>
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900">
+            {titles[user.role]}
+          </h1>
+          {pagination && pagination.total > 0 && (
+            <p className="text-gray-500 text-sm mt-1">
+              {pagination.total} total
+            </p>
+          )}
+        </div>
+        {user.role === "PATIENT" && (
+          <Link
+            href="/appointments/new"
+            className="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg text-sm transition whitespace-nowrap"
+          >
+            Book Appointment
+          </Link>
         )}
       </div>
 

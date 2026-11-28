@@ -6,8 +6,8 @@ export type AppointmentStatus =
   | "CANCELLED"
   | "NO_SHOW";
 
-interface personRef {
-  user?: { id: string; name: string; email: string };
+interface PersonRef {
+  user?: { name: string; email: string };
 }
 
 export interface Appointment {
@@ -23,6 +23,14 @@ export interface Appointment {
   cancelledBy: string | null;
   createdAt: string;
   updatedAt: string;
-  patient?: personRef;
-  doctor?: personRef & { department?: { id: string; name: string } };
+  patient?: PersonRef;
+  doctor?: PersonRef & { department?: { id: string; name: string } };
+}
+
+export interface CreateAppointmentPayload {
+  doctorId: string;
+  scheduledAt: string;
+  duration: number;
+  reason: string;
+  notes?: string;
 }
