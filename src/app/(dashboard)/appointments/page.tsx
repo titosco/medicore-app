@@ -8,6 +8,7 @@ import { appointmentService } from "@/services/appointment.service";
 import { Appointment, AppointmentStatus } from "@/types/appointment";
 import { Pagination } from "@/types/api";
 import { Role } from "@/types/auth";
+import AppointmentActions from "@/components/appointments/AppointmentActions";
 
 const statusStyles: Record<AppointmentStatus, string> = {
   SCHEDULED: "bg-blue-100 text-blue-800",
@@ -38,6 +39,8 @@ export default function AppointmentsPage() {
   const [page, setPage] = useState(1);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
+  const [reloadKey, setReloadKey] = useState(0);
+  const [actionError, setActionError] = useState("");
 
   useEffect(() => {
     let cancelled = false;
@@ -65,7 +68,7 @@ export default function AppointmentsPage() {
     return () => {
       cancelled = true;
     };
-  }, [page]);
+  }, [page, reloadKey]);
 
   if (!user) return null;
 
@@ -101,6 +104,11 @@ export default function AppointmentsPage() {
           {error}
         </div>
       )}
+      {actionError && (
+        <div className="p-3 rounded-lg bg-red-100 border border-red-200 text-red-700 text-sm">
+          {actionError}
+        </div>
+      )}
 
       <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
         {isLoading ? (
@@ -125,6 +133,7 @@ export default function AppointmentsPage() {
                   )}
                   <th className="px-4 py-3 font-medium">Status</th>
                   <th className="px-4 py-3 font-medium">Reason</th>
+                  <th className="px-4 py-3 font-medium">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200">
@@ -154,6 +163,14 @@ export default function AppointmentsPage() {
                     </td>
                     <td className="px-4 py-3 text-gray-600 max-w-xs truncate">
                       {a.reason ?? "-"}
+                    </td>
+                    <td className="px-4 py-3">
+                      <AppointmentActions
+                        appointment={a}
+                        role={user.role}
+                        onChanged={() => setReloadKey((k) => k + 1)}
+                        onError={setActionError}
+                      />
                     </td>
                   </tr>
                 ))}
