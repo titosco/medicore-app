@@ -10,3 +10,11 @@ export interface Doctor {
   department?: { id: string; name: string } | null;
   specialisations?: { specialisation: { id: string; name: string } }[];
 }
+
+// Exactly the fields the API accepts. The schema is .strict(),
+// so anything extra is rejected.
+export interface UpadateDoctorPayload {
+  bio?: string;
+  yearsOfExperience?: number;
+  licenseNumber?: string;
+}
