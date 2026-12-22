@@ -13,7 +13,7 @@ export interface Doctor {
 
 // Exactly the fields the API accepts. The schema is .strict(),
 // so anything extra is rejected.
-export interface UpadateDoctorPayload {
+export interface UpdateDoctorPayload {
   bio?: string;
   yearsOfExperience?: number;
   licenseNumber?: string;
